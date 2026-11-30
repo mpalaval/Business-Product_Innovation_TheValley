@@ -32,6 +32,7 @@ use the editor.
 ## Project rules
 - No backend: app state lives in `src/lib/store.ts` (useSyncExternalStore + localStorage, hydrated once in __root useEffect). Why: class prototype with no Cloud/auth/payments.
 - Business rules (fees, rubric grade, Aprendizaje bump) live in `src/lib/pricing.ts`, form rules (CIF, card, email) in `src/lib/validation.ts`; tests in `src/test/pricing.test.ts`. Why: single source for prices and checks.
+- Sample companies are real brands with logos stored as project assets in `src/assets/logos` plus an `AvisoMarcas` disclaimer on retos and evaluation; people stay fictional with generated photos in `src/assets/personas`. Why: user request, avoid implied endorsement.
 - Sample data (retos, rubric, candidates, universities) lives in `src/data/`. Why: coherent demo data across screens; footer «Reiniciar demo» restores it.
 - Submission grading is simulated: `tickCorrecciones` in __root runs every second and grades after 8 s. Why: demo needs a visible state change without a backend.
 - Money and dates go through `src/lib/format.ts`. Why: es-ES Intl does not group 4-digit numbers.
